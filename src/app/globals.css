@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@layer base {
+	:root {
+		--background: 0 0% 100%;
+		--foreground: 222.2 84% 4.9%;
+
+		/* Add other light theme variables here */
+	}
+
+	.dark {
+		--background: 222.2 84% 4.9%;
+		--foreground: 210 40% 98%;
+
+		/* Add other dark theme variables here */
+	}
+}
+
+/* Custom dark/light mode classes */
+.dark-overlay {
+	opacity: 0;
+}
+
+html.dark .dark-overlay {
+	opacity: 1;
+}
+
+/* Realistic gold shine animation */
+@keyframes goldShine {
+	0% {
+		background-position: -100% 0;
+	}
+	50% {
+		background-position: 100% 0;
+	}
+	100% {
+		background-position: 200% 0;
+	}
+}
+
+/* Enhanced gold text rendering */
+.gold-text {
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Neon glassmorphic scrollbar styles */
+/* For WebKit browsers (Chrome, Safari) */
+::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+	background: transparent;
+}
+
+::-webkit-scrollbar-track {
+	background: rgba(255, 255, 255, 0.03);
+	border-radius: 10px;
+	margin: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+	background: linear-gradient(to bottom, rgba(139, 92, 246, 0.5), rgba(79, 70, 229, 0.5));
+	border-radius: 10px;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	box-shadow: 0 0 8px rgba(139, 92, 246, 0.3);
+	backdrop-filter: blur(4px);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: linear-gradient(to bottom, rgba(139, 92, 246, 0.7), rgba(79, 70, 229, 0.7));
+	box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+}
+
+/* For Firefox */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(139, 92, 246, 0.5) rgba(255, 255, 255, 0.03);
+}
+
+/* Custom class for neon scrollbar container */
+.neon-scroll {
+	scrollbar-gutter: stable;
+}
+
+/* Dark mode adjustments */
+html.dark ::-webkit-scrollbar-track {
+	background: rgba(0, 0, 0, 0.2);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+	background: linear-gradient(to bottom, rgba(139, 92, 246, 0.4), rgba(79, 70, 229, 0.4));
+	border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+	background: linear-gradient(to bottom, rgba(139, 92, 246, 0.6), rgba(79, 70, 229, 0.6));
+}
+
+/* Animations for PSCards component */
+@keyframes float-slow {
+	0% {
+		transform: translateY(0) translateX(0);
+	}
+	25% {
+		transform: translateY(-10px) translateX(5px);
+	}
+	50% {
+		transform: translateY(0) translateX(10px);
+	}
+	75% {
+		transform: translateY(10px) translateX(5px);
+	}
+	100% {
+		transform: translateY(0) translateX(0);
+	}
+}
+
+@keyframes pulse-slow {
+	0% {
+		opacity: 0.3;
+	}
+	50% {
+		opacity: 0.5;
+	}
+	100% {
+		opacity: 0.3;
+	}
+}
+
+@keyframes shimmer {
+	0% {
+		transform: translateX(-100%);
+	}
+	100% {
+		transform: translateX(100%);
+	}
+}
+
+.animate-float-slow {
+	animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+	animation: pulse-slow 6s ease-in-out infinite;
+}
+
+.animate-shimmer {
+	animation: shimmer 2.5s infinite;
+}
